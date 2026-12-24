@@ -71,14 +71,14 @@ export const EmergencyGuidesPortal: React.FC<EmergencyGuidesPortalProps> = ({
 
     const blob = new Blob(
       [
-        `MAIN CITY ESSENTIAL EMERGENCY GUIDES — OFFLINE FIELD PACKET\nCached: ${lastCachedAt}\n\n${sections}`,
+        `GOVERNMENT OF TBMG COUNTRY — ESSENTIAL EMERGENCY GUIDES (OFFLINE FIELD PACKET)\nCached: ${lastCachedAt}\n\n${sections}`,
       ],
       { type: 'text/plain;charset=utf-8' }
     );
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'Main_City_Offline_Emergency_Guides.txt';
+    a.download = 'TBMG_Country_Offline_Emergency_Guides.txt';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -96,7 +96,7 @@ export const EmergencyGuidesPortal: React.FC<EmergencyGuidesPortalProps> = ({
             Essential Emergency Guides (Offline Access)
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            These official Main City emergency procedures are stored directly on your device via
+            These official TBMG Country emergency procedures are stored directly on your device via
             service worker and local storage so they remain readable even during severe storm grid
             or network outages.
           </p>

@@ -12,6 +12,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
+import { TBMG_NATIONAL_FLAG_IMAGE } from '../data/civicData';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
 import { AppSection, CitizenUser } from '../types/civic';
 
@@ -30,7 +31,7 @@ interface HeaderShellProps {
 
 const PRIMARY_NAV: { id: AppSection; label: string }[] = [
   { id: 'dashboard', label: 'Dashboard' },
-  { id: 'map', label: 'City Map' },
+  { id: 'map', label: 'TBMG Map' },
   { id: 'records', label: 'Records' },
   { id: 'chat', label: 'Live Chat' },
   { id: 'news', label: 'TBMG 6 News' },
@@ -63,14 +64,21 @@ export const HeaderShell: React.FC<HeaderShellProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-950/95">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6">
-          {/* Zone 1: Single-line Brand Wordmark */}
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-6 sm:px-6">
+          {/* Zone 1: National Flag + Official Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigate('dashboard')}
-            className="text-left text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 dark:text-slate-100"
+            className="inline-flex min-w-0 items-center gap-2 text-left whitespace-nowrap shrink-0 group sm:gap-3"
           >
-            Main City Portal
+            <img
+              src={TBMG_NATIONAL_FLAG_IMAGE}
+              alt="National Flag of TBMG Country"
+              className="h-6 w-9 shrink-0 rounded-xs border border-slate-300 object-cover shadow-xs sm:h-8 sm:w-12 dark:border-slate-700"
+            />
+            <span className="text-sm font-bold tracking-tight text-slate-900 group-hover:text-blue-700 sm:text-lg dark:text-slate-100 dark:group-hover:text-blue-400">
+              TBMG Official Website
+            </span>
           </button>
 
           {/* Zone 2: 5 concise single-line nav links */}
@@ -105,7 +113,7 @@ export const HeaderShell: React.FC<HeaderShellProps> = ({
           </nav>
 
           {/* Zone 3: Top-right MFA Citizen Login / Account Area */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0 sm:gap-2">
             {user ? (
               <div className="relative">
                 <button
@@ -113,10 +121,10 @@ export const HeaderShell: React.FC<HeaderShellProps> = ({
                   onClick={() => setAccountMenuOpen((o) => !o)}
                   aria-expanded={accountMenuOpen}
                   aria-haspopup="menu"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0 sm:gap-2 sm:px-3.5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                 >
                   <UserCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-                  <span className="max-w-[130px] truncate">{user.fullName}</span>
+                  <span className="max-w-[96px] truncate sm:max-w-[130px]">{user.fullName}</span>
                 </button>
 
                 {accountMenuOpen && (
@@ -170,9 +178,9 @@ export const HeaderShell: React.FC<HeaderShellProps> = ({
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 sm:gap-2 sm:px-4 sm:text-xs dark:bg-blue-600 dark:hover:bg-blue-500"
               >
-                <ShieldCheck className="h-4 w-4" />
+                <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 Sign In (MFA)
               </button>
             )}
@@ -182,7 +190,7 @@ export const HeaderShell: React.FC<HeaderShellProps> = ({
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden dark:border-slate-800 dark:text-slate-200"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden dark:border-slate-800 dark:text-slate-200"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -225,7 +233,7 @@ export const HeaderShell: React.FC<HeaderShellProps> = ({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 text-xs sm:px-6">
           <div className="flex flex-wrap items-center gap-x-2 text-slate-600 dark:text-slate-300">
             <span className="font-semibold text-slate-900 dark:text-slate-100">
-              Main City Municipal Services
+              Government of TBMG Country
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">MCPD Emergency: 911</span>
@@ -315,7 +323,7 @@ export const HeaderShell: React.FC<HeaderShellProps> = ({
         >
           <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Install Main City Portal on iOS
+              Install TBMG Official Website on iOS
             </h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               1. Tap the <strong>Share</strong> icon in Safari.

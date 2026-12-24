@@ -66,8 +66,8 @@ export const TbmgNewsPortal: React.FC<TbmgNewsPortalProps> = ({
             Local Community Announcements &amp; Civic Updates
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            Verified infrastructure notices, severe weather dispatches, RMCPD 811 service metrics,
-            and municipal community announcements across Sectors 01–14.
+            Verified national infrastructure notices, severe weather dispatches, RMCPD 811 service
+            metrics, and TBMG Country community announcements across Sectors 01–14.
           </p>
         </div>
 

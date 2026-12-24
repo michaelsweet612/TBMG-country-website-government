@@ -98,15 +98,15 @@ export const LiveChatPortal: React.FC<LiveChatPortalProps> = ({
       <div className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
         <div>
           <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
-            Main City 311 / RMCPD 811 Citizen Desk · Automated Department Routing
+            Government of TBMG Country · 311 / RMCPD 811 Citizen Desk · Automated Department Routing
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
             Live Non-Emergency Issue Chat &amp; Status Tracker
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            Report non-emergency municipal issues directly to city officials. Reports are
+            Report non-emergency issues directly to TBMG government officials. Reports are
             automatically classified, routed to the responsible department, tracked live, and pinned
-            to the real-time city map.
+            to the real-time TBMG map.
           </p>
         </div>
 
@@ -126,7 +126,7 @@ export const LiveChatPortal: React.FC<LiveChatPortalProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                City Officials Live Intake Thread
+                TBMG Government Officials Live Intake Thread
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Auto-routes to Trustable Water, RMCPD 811, Transit &amp; Highways, Records, or

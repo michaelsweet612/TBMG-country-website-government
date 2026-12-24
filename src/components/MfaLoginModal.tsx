@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { KeyRound, Lock, ShieldCheck, Smartphone, X } from 'lucide-react';
-import { DEMO_CITIZEN_ACCOUNT } from '../data/civicData';
+import { DEMO_CITIZEN_ACCOUNT, TBMG_NATIONAL_FLAG_IMAGE } from '../data/civicData';
 import { CitizenUser, MfaMethod } from '../types/civic';
 import { generateDemoTotp, verifyMfaCode } from '../utils/civicLogic';
 
@@ -90,7 +90,7 @@ export const MfaLoginModal: React.FC<MfaLoginModalProps> = ({
                 .replace(/[._-]+/g, ' ')
                 .replace(/\b\w/g, (c) => c.toUpperCase())
             : `Citizen ${trimmed.toUpperCase()}`,
-          email: trimmed.includes('@') ? trimmed : `${trimmed.toLowerCase()}@maincity.gov`,
+          email: trimmed.includes('@') ? trimmed : `${trimmed.toLowerCase()}@tbmg.gov`,
           phone: '555-019-4821',
           citizenTrackingId: trimmed.toUpperCase().startsWith('CIT-')
             ? trimmed.toUpperCase()
@@ -136,16 +136,23 @@ export const MfaLoginModal: React.FC<MfaLoginModalProps> = ({
     >
       <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-start justify-between border-b border-slate-200 px-6 py-5 dark:border-slate-800">
-          <div>
-            <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
-              Main City Identity Gateway · MFA Protected
-            </p>
-            <h2
-              id="mfa-login-title"
-              className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100"
-            >
-              {step === 'credentials' ? 'Citizen Account Sign In' : 'Multi-Factor Verification'}
-            </h2>
+          <div className="flex items-center gap-3">
+            <img
+              src={TBMG_NATIONAL_FLAG_IMAGE}
+              alt="National Flag of TBMG Country"
+              className="h-9 w-14 shrink-0 rounded-xs border border-slate-300 object-cover dark:border-slate-700"
+            />
+            <div>
+              <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
+                TBMG Country Identity Gateway · MFA Protected
+              </p>
+              <h2
+                id="mfa-login-title"
+                className="mt-0.5 text-lg font-semibold text-slate-900 dark:text-slate-100"
+              >
+                {step === 'credentials' ? 'TBMG Citizen Sign In' : 'Multi-Factor Verification'}
+              </h2>
+            </div>
           </div>
           <button
             type="button"

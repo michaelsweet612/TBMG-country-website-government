@@ -161,12 +161,12 @@ export const InteractiveCityMap: React.FC<InteractiveCityMapProps> = ({
       <div className="flex flex-col gap-4 border-b border-slate-200 px-5 py-4 lg:flex-row lg:items-center lg:justify-between dark:border-slate-800">
         <div>
           <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
-            Main City Sectors 01–14 · Real-Time Geographic Dispatch
+            TBMG Country · Sectors 01–14 · Real-Time Geographic Dispatch
           </p>
           <h2 className="mt-0.5 text-lg font-semibold text-slate-900 dark:text-slate-100">
             {compact
-              ? 'Municipal Services, Active Alerts & Live Issues Map'
-              : 'Interactive Real-Time City Map & Issue Tracker'}
+              ? 'TBMG Services, Active Alerts & Live Issues Map'
+              : 'Interactive Real-Time TBMG Map & Issue Tracker'}
           </h2>
         </div>
 

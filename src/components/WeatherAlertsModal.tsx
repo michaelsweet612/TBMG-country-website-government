@@ -52,7 +52,7 @@ export const WeatherAlertsModal: React.FC<WeatherAlertsModalProps> = ({
         <div className="flex items-start justify-between border-b border-slate-200 px-6 py-5 dark:border-slate-800">
           <div>
             <p className="text-xs font-medium text-red-700 dark:text-red-400">
-              Main City Emergency Management · TBMG 6 Weather Desk
+              TBMG Country Emergency Management · TBMG 6 Weather Desk
             </p>
             <h2
               id="weather-alerts-title"

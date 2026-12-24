@@ -15,9 +15,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Main City Citizen Services & MCPD Portal',
-          short_name: 'Main City',
-          description: 'Official Main City government portal for citizen services, MCPD emergency reporting, public records, live municipal map, and offline emergency guides.',
+          name: 'TBMG Official Website — Government of TBMG Country',
+          short_name: 'TBMG Official',
+          description: 'Official government website of TBMG Country for citizen services, MCPD emergency reporting, public records, live national map, and offline emergency guides.',
           theme_color: '#0F294A',
           background_color: '#F8FAFC',
           display: 'standalone',

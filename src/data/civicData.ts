@@ -9,6 +9,7 @@ import {
   ReportedIssue,
 } from '../types/civic';
 
+export const TBMG_NATIONAL_FLAG_IMAGE = '/assets/aistudio/image_907e9258.png';
 export const HERO_CIVIC_IMAGE = '/src/assets/images/civic_hall_hero_1798136623118.jpg';
 export const NEWS_WATER_IMAGE = '/src/assets/images/tbmg6_news_water_1798136629509.jpg';
 export const NEWS_HIGHWAY_IMAGE = '/src/assets/images/tbmg6_news_highway_1798136623727.jpg';

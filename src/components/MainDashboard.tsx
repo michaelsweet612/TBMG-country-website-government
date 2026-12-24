@@ -12,9 +12,9 @@ import {
 } from 'lucide-react';
 import {
   CITY_SECTORS,
-  HERO_CIVIC_IMAGE,
   PROTOCOL_88W_MATRIX,
   SAMPLE_INFRACTION_CODES,
+  TBMG_NATIONAL_FLAG_IMAGE,
 } from '../data/civicData';
 import {
   ActiveCivicAlert,
@@ -129,15 +129,16 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
         <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
           <div>
             <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
-              Main City Municipal Government · Precinct 01 Civic Core · Sectors 01–14
+              Government of TBMG Country · Official National Website · Sectors 01–14
             </p>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
-              Citizen Services, MCPD Emergency Dispatch &amp; Public Records
+              TBMG Official Website — Citizen Services, MCPD Dispatch &amp; Public Records
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Report emergencies directly to Main City Police Department (MCPD) Precinct 01,
-              request certified municipal documents, chat with city officials with automated
-              department routing, and monitor real-time sector alerts across Main City 1 and 2.
+              Welcome to the official government website of TBMG Country. Report emergencies
+              directly to the Main City Police Department (MCPD) Precinct 01, request certified
+              public records, chat live with government officials with automated routing, and
+              monitor real-time sector alerts nationwide.
             </p>
           </div>
 
@@ -168,27 +169,27 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
           </div>
         </div>
 
-        <div className="relative min-h-[260px] overflow-hidden rounded-xl border border-slate-200 bg-slate-900 lg:col-span-5 dark:border-slate-800">
-          <img
-            src={HERO_CIVIC_IMAGE}
-            alt="Main City Municipal Hall and Precinct 01 Civic Core plaza"
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-            <p className="text-xs font-medium text-slate-200">
-              Precinct 01 Civic Core · 100 Civic Plaza
+        <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-slate-950 lg:col-span-5 dark:border-slate-800">
+          <div className="flex flex-1 items-center justify-center bg-slate-950 p-4 sm:p-5">
+            <img
+              src={TBMG_NATIONAL_FLAG_IMAGE}
+              alt="Official National Flag of TBMG Country"
+              className="w-full max-h-[260px] rounded-md border border-white/15 object-contain shadow-lg"
+            />
+          </div>
+          <div className="border-t border-white/10 bg-slate-900/95 px-5 py-4 text-white">
+            <p className="text-xs font-medium text-blue-300">
+              National Flag of TBMG Country · Precinct 01 Civic Core
             </p>
-            <p className="mt-1 text-sm font-semibold">
-              24/7 Emergency Dispatch &amp; Digital Citizen Registry
+            <p className="mt-0.5 text-sm font-semibold text-white">
+              Official TBMG Government Portal &amp; 24/7 Citizen Registry
             </p>
           </div>
         </div>
       </section>
 
       {/* Full-Width 4-Column Operational KPI Strip */}
-      <section aria-label="Municipal operational summary">
+      <section aria-label="TBMG Country operational summary">
         <div className="grid grid-cols-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
           <button
             type="button"
@@ -196,7 +197,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
             className="p-5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
           >
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Active City Issues
+              Active Reported Issues
             </p>
             <p className="mt-1.5 font-mono text-2xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
               {openIssueCount}

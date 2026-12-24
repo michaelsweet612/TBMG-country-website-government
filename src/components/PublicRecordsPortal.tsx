@@ -112,7 +112,7 @@ export const PublicRecordsPortal: React.FC<PublicRecordsPortalProps> = ({
 
   const handleDownloadPacket = (req: DocumentRequest) => {
     const content = [
-      'MAIN CITY MUNICIPAL GOVERNMENT — CERTIFIED PUBLIC RECORD RECEIPT',
+      'GOVERNMENT OF TBMG COUNTRY — CERTIFIED PUBLIC RECORD RECEIPT',
       '==================================================================',
       `Request Tracking ID : ${req.id}`,
       `Document Code       : ${req.recordCode}`,
@@ -126,7 +126,7 @@ export const PublicRecordsPortal: React.FC<PublicRecordsPortalProps> = ({
       `Submitted Timestamp : ${req.submittedAt}`,
       `Stated Purpose      : ${req.purpose}`,
       '==================================================================',
-      'Verified via Main City Public Citizen Records Portal (Precinct 01).',
+      'Verified via TBMG Official Website — Public Citizen Records Portal.',
     ].join('\n');
 
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -145,14 +145,15 @@ export const PublicRecordsPortal: React.FC<PublicRecordsPortalProps> = ({
       <div className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
         <div>
           <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
-            Office of Public Records &amp; Municipal Registry · 145 Civic Core Concourse
+            Government of TBMG Country · National Public Records Registry · 145 Civic Core Concourse
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
-            Public Citizen Records Portal
+            TBMG Public Citizen Records Portal
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            Browse municipal archives and submit encrypted requests for certified residency, MCPD
-            incident copies, Trustable Water lab reports, and property clearance records.
+            Browse official TBMG Country archives and submit encrypted requests for certified
+            residency, MCPD incident copies, Trustable Water lab reports, and property clearance
+            records.
           </p>
         </div>
 

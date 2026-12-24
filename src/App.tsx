@@ -21,6 +21,7 @@ import {
   INITIAL_DOCUMENT_REQUESTS,
   INITIAL_REPORTED_ISSUES,
   TBMG6_NEWS_ARTICLES,
+  TBMG_NATIONAL_FLAG_IMAGE,
 } from './data/civicData';
 import {
   ActiveCivicAlert,
@@ -67,8 +68,8 @@ const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-welcome-1',
     sender: 'system',
-    senderName: 'Main City Automated Intake Desk',
-    text: 'Welcome to the Main City Citizen Services Live Chat. Describe any non-emergency municipal issue (water, roads, noise, streetlights, sanitation, or permits) and we will automatically route it to the responsible department with live status tracking.',
+    senderName: 'TBMG Government Automated Intake Desk',
+    text: 'Welcome to the TBMG Official Website Citizen Live Chat. Describe any non-emergency issue (water, roads, noise, streetlights, sanitation, or permits) and we will automatically route it to the responsible TBMG Country department with live status tracking.',
     timestamp: '09:00 TST',
   },
 ];
@@ -493,7 +494,7 @@ export default function App() {
 
   const handleDispatchTestWeatherAlert = () => {
     const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const alertTitle = 'Severe Wind & Lightning Squall Warning — Main City 1 & 2';
+    const alertTitle = 'Severe Wind & Lightning Squall Warning — TBMG Country (Sectors 01–05)';
     const alertBody =
       'Gusts up to 58 mph moving across Sectors 01, 02, and 05. Seek indoor shelter and review offline Severe Weather Guide.';
 
@@ -624,10 +625,10 @@ export default function App() {
           <div className="space-y-6">
             <div className="border-b border-slate-200 pb-4 dark:border-slate-800">
               <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
-                Main City Geographic Dispatch · Live Sector Telemetry
+                Government of TBMG Country · National Geographic Dispatch · Sectors 01–14
               </p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
-                Interactive Municipal Services, Alerts &amp; Real-Time Issues Map
+                Interactive TBMG Services, Alerts &amp; Real-Time Issues Map
               </h1>
             </div>
             <InteractiveCityMap
@@ -691,14 +692,21 @@ export default function App() {
       {/* Quiet Institutional Footer */}
       <footer className="mt-12 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-slate-400">
-          <div>
-            <p className="font-semibold text-slate-900 dark:text-slate-100">
-              Main City Municipal Government &amp; Citizen Services Portal
-            </p>
-            <p className="mt-1">
-              Precinct 01 Civic Core · Sectors 01–14 · MCPD Emergency 911 · RMCPD Municipal 811 ·
-              Citizen Services 311
-            </p>
+          <div className="flex items-center gap-3.5">
+            <img
+              src={TBMG_NATIONAL_FLAG_IMAGE}
+              alt="National Flag of TBMG Country"
+              className="h-9 w-14 shrink-0 rounded-xs border border-slate-300 object-cover dark:border-slate-700"
+            />
+            <div>
+              <p className="font-semibold text-slate-900 dark:text-slate-100">
+                TBMG Official Website · Government of TBMG Country
+              </p>
+              <p className="mt-0.5">
+                Precinct 01 Civic Core · Sectors 01–14 · MCPD Emergency 911 · RMCPD Municipal 811 ·
+                Citizen Desk 311
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <button
