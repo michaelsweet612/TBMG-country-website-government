@@ -40,3 +40,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #tbmg-printable-sheet,
+  #tbmg-printable-sheet * {
+    visibility: visible;
+  }
+
+  #tbmg-printable-sheet {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 24px;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

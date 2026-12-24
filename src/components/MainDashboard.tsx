@@ -8,6 +8,7 @@ import {
   MapPin,
   MessageSquare,
   Newspaper,
+  Scale,
   ShieldAlert,
 } from 'lucide-react';
 import {
@@ -739,6 +740,12 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
             <div className="mt-4 divide-y divide-slate-200 dark:divide-slate-800">
               {[
                 {
+                  title: 'MCPD Appointments, Citations & Archives',
+                  desc: 'Book consultations, pay or appeal Form 187-7CSI citations, and view official archives.',
+                  icon: Scale,
+                  section: 'mcpd' as AppSection,
+                },
+                {
                   title: 'Live Non-Emergency Issue Chat',
                   desc: 'Automated department routing & live resolution status tracker.',
                   icon: MessageSquare,
@@ -752,7 +759,7 @@ export const MainDashboard: React.FC<MainDashboardProps> = ({
                 },
                 {
                   title: 'Real-Time Reported Issues Map',
-                  desc: 'Explore all 14 city sectors, service facilities, and live reports.',
+                  desc: 'Explore all 14 TBMG sectors, service facilities, and live reports.',
                   icon: MapPin,
                   section: 'map' as AppSection,
                 },

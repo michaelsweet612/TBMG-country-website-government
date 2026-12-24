@@ -4,6 +4,7 @@ import {
   Download,
   FileCheck2,
   Lock,
+  Printer,
   Search,
   ShieldCheck,
 } from 'lucide-react';
@@ -11,6 +12,7 @@ import { RECORD_CATALOG } from '../data/civicData';
 import {
   CitizenUser,
   DocumentRequest,
+  PrintableDocumentPayload,
   RecordCatalogItem,
   RecordDeliveryMethod,
 } from '../types/civic';
@@ -27,6 +29,8 @@ interface PublicRecordsPortalProps {
     deliveryMethod: RecordDeliveryMethod;
     purpose: string;
   }) => DocumentRequest;
+  onApproveRequest: (requestId: string) => void;
+  onOpenPrintable: (payload: PrintableDocumentPayload) => void;
 }
 
 const CATEGORIES = [
@@ -43,6 +47,8 @@ export const PublicRecordsPortal: React.FC<PublicRecordsPortalProps> = ({
   requests,
   onOpenLogin,
   onCreateRequest,
+  onApproveRequest,
+  onOpenPrintable,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -520,14 +526,36 @@ export const PublicRecordsPortal: React.FC<PublicRecordsPortalProps> = ({
                     </span>
                   </td>
                   <td className="px-6 py-3.5 text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => handleDownloadPacket(req)}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      Download
-                    </button>
+                    <div className="inline-flex items-center gap-1.5">
+                      {(user?.role === 'Records Clerk' || user?.role === 'MCPD Official') &&
+                        req.status !== 'Ready for Download' && (
+                          <button
+                            type="button"
+                            onClick={() => onApproveRequest(req.id)}
+                            className="inline-flex items-center gap-1 rounded-md bg-emerald-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                          >
+                            Certify &amp; Release
+                          </button>
+                        )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenPrintable({ kind: 'record-certificate', request: req })
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+                      >
+                        <Printer className="h-3.5 w-3.5" />
+                        Certificate
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDownloadPacket(req)}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        TXT
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

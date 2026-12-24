@@ -324,3 +324,108 @@ export function computeSectorPinCoordinates(
   const y = Math.round(row === 0 ? minY + (maxY - minY) * 0.25 : minY + (maxY - minY) * 0.8);
   return { x, y };
 }
+
+export interface CitizenRegistrationDraft {
+  fullName: string;
+  email: string;
+  phone: string;
+  password: string;
+  sectorId: string;
+}
+
+export function validateCitizenRegistration(
+  draft: CitizenRegistrationDraft,
+  existingEmails: string[]
+): Record<string, string> {
+  const errors: Record<string, string> = {};
+  if (draft.fullName.trim().length < 2) {
+    errors.fullName = 'Enter your full legal name.';
+  }
+  const email = draft.email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = 'Enter a valid email address.';
+  } else if (existingEmails.some((e) => e.toLowerCase() === email)) {
+    errors.email = 'An account with this email is already registered.';
+  }
+  if (draft.phone.replace(/\D/g, '').length < 7) {
+    errors.phone = 'Enter a valid phone number for MFA recovery.';
+  }
+  if (draft.password.trim().length < 8) {
+    errors.password = 'Password must be at least 8 characters long.';
+  }
+  if (!draft.sectorId.trim()) {
+    errors.sectorId = 'Select your home TBMG sector.';
+  }
+  return errors;
+}
+
+export function createCitizenTrackingId(existingCount: number): string {
+  return `CIT-902-${4420 + existingCount}`;
+}
+
+export interface AppointmentDraft {
+  applicantName: string;
+  email: string;
+  phone: string;
+  date: string;
+  timeSlot: string;
+  serviceCategories: string[];
+  notes: string;
+}
+
+export function validateAppointmentDraft(draft: AppointmentDraft): Record<string, string> {
+  const errors: Record<string, string> = {};
+  if (draft.applicantName.trim().length < 2) {
+    errors.applicantName = 'Enter the applicant full name.';
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) {
+    errors.email = 'Enter a valid contact email.';
+  }
+  if (draft.phone.replace(/\D/g, '').length < 7) {
+    errors.phone = 'Enter a valid contact phone number.';
+  }
+  if (!draft.date.trim()) {
+    errors.date = 'Choose a preferred appointment date.';
+  }
+  if (!draft.timeSlot.trim()) {
+    errors.timeSlot = 'Select an available time slot.';
+  }
+  if (draft.serviceCategories.length === 0) {
+    errors.serviceCategories = 'Select at least one TBMG / MCPD consultation service.';
+  }
+  return errors;
+}
+
+export interface CitationAppealDraft {
+  grounds: string;
+  statement: string;
+  evidenceRef: string;
+}
+
+export function validateCitationAppeal(draft: CitationAppealDraft): Record<string, string> {
+  const errors: Record<string, string> = {};
+  if (!draft.grounds.trim()) {
+    errors.grounds = 'Select statutory grounds for appeal.';
+  }
+  if (draft.statement.trim().length < 15) {
+    errors.statement = 'Provide at least 15 characters explaining why this citation should be reviewed.';
+  }
+  return errors;
+}
+
+export function computeStatutoryAppealBond(totalBilledTmd: number, isMunicipalMinor: boolean): number {
+  if (isMunicipalMinor) {
+    return 25;
+  }
+  return Number(Math.max(5000, totalBilledTmd * 0.2).toFixed(2));
+}
+
+export function generateVerificationSeal(seed: string): string {
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const hex = (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+  return `TBMG-SEAL-${hex}`;
+}

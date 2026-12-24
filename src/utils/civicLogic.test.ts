@@ -2,10 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   calculateCitationAssessment,
+  computeStatutoryAppealBond,
+  createCitizenTrackingId,
   createTrackingId,
   filterMapIssues,
   generateDemoTotp,
+  generateVerificationSeal,
   routeCitizenIssue,
+  validateAppointmentDraft,
+  validateCitationAppeal,
+  validateCitizenRegistration,
   validateEmergencyReport,
   validateRecordRequest,
   verifyMfaCode,
@@ -129,4 +135,80 @@ test('createTrackingId formats sequential official IDs', () => {
   assert.equal(createTrackingId('MCPD', 0), 'MCPD-2026-8851');
   assert.equal(createTrackingId('SR', 4), 'SR-2026-4115');
   assert.equal(createTrackingId('REC', 2), 'REC-2026-7763');
+});
+
+test('validateCitizenRegistration rejects duplicates and invalid inputs, accepts valid registration', () => {
+  const invalid = validateCitizenRegistration(
+    {
+      fullName: 'A',
+      email: 'michaelsweet612@gmail.com',
+      phone: '123',
+      password: 'short',
+      sectorId: '',
+    },
+    ['michaelsweet612@gmail.com']
+  );
+  assert.ok(invalid.fullName);
+  assert.ok(invalid.email);
+  assert.ok(invalid.phone);
+  assert.ok(invalid.password);
+  assert.ok(invalid.sectorId);
+
+  const valid = validateCitizenRegistration(
+    {
+      fullName: 'Elena Vance',
+      email: 'elena.vance@tbmg.gov',
+      phone: '555-234-8910',
+      password: 'SecurePassword#26',
+      sectorId: 'sector-03',
+    },
+    ['michaelsweet612@gmail.com']
+  );
+  assert.deepEqual(valid, {});
+  assert.equal(createCitizenTrackingId(3), 'CIT-902-4423');
+});
+
+test('validateAppointmentDraft, validateCitationAppeal, appeal bond, and verification seal work accurately', () => {
+  const badAppt = validateAppointmentDraft({
+    applicantName: '',
+    email: 'invalid',
+    phone: '12',
+    date: '',
+    timeSlot: '',
+    serviceCategories: [],
+    notes: '',
+  });
+  assert.ok(badAppt.applicantName);
+  assert.ok(badAppt.email);
+  assert.ok(badAppt.serviceCategories);
+
+  const goodAppt = validateAppointmentDraft({
+    applicantName: 'Michael Sweet',
+    email: 'michaelsweet612@gmail.com',
+    phone: '647-244-0319',
+    date: '2026-12-30',
+    timeSlot: '2:00 PM TST',
+    serviceCategories: ['Trustable Water Initiative'],
+    notes: 'Filtration review',
+  });
+  assert.deepEqual(goodAppt, {});
+
+  assert.ok(validateCitationAppeal({ grounds: '', statement: 'too short', evidenceRef: '' }).statement);
+  assert.deepEqual(
+    validateCitationAppeal({
+      grounds: 'Telemetry Error',
+      statement: 'Official station clock drifted during storm surge event in Sector 04.',
+      evidenceRef: 'CAM-04',
+    }),
+    {}
+  );
+
+  assert.equal(computeStatutoryAppealBond(3135.3, true), 25);
+  assert.equal(computeStatutoryAppealBond(10000, false), 5000);
+  assert.equal(computeStatutoryAppealBond(785742.5, false), 157148.5);
+
+  const sealA = generateVerificationSeal('REC-2026-7741');
+  const sealB = generateVerificationSeal('REC-2026-7741');
+  assert.match(sealA, /^TBMG-SEAL-[0-9A-F]{8}$/);
+  assert.equal(sealA, sealB);
 });

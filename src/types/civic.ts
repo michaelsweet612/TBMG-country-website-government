@@ -1,5 +1,6 @@
 export type AppSection =
   | 'dashboard'
+  | 'mcpd'
   | 'map'
   | 'records'
   | 'chat'
@@ -7,6 +8,7 @@ export type AppSection =
   | 'guides';
 
 export type MfaMethod = 'authenticator' | 'sms' | 'passkey';
+export type UserRole = 'Citizen' | 'MCPD Official' | 'Records Clerk';
 
 export interface CitizenUser {
   id: string;
@@ -16,9 +18,25 @@ export interface CitizenUser {
   citizenTrackingId: string;
   sectorId: string;
   tier: 'Paid Normality' | 'Standard Resident';
+  role: UserRole;
+  badgeNumber?: string;
   mfaVerified: boolean;
   mfaMethod: MfaMethod;
   signedInAt: string;
+}
+
+export interface StoredCitizenAccount {
+  id: string;
+  fullName: string;
+  email: string;
+  password: string;
+  phone: string;
+  citizenTrackingId: string;
+  sectorId: string;
+  tier: 'Paid Normality' | 'Standard Resident';
+  role: UserRole;
+  badgeNumber?: string;
+  createdAt: string;
 }
 
 export interface CitySector {
@@ -198,3 +216,85 @@ export interface RoutingResult {
   requiresEmergencyEscalation: boolean;
   acknowledgement: string;
 }
+
+export type AppointmentStatus = 'Pending Review' | 'Confirmed' | 'Completed' | 'Rescheduled';
+
+export interface McpdAppointment {
+  id: string;
+  organization: string;
+  applicantName: string;
+  email: string;
+  phone: string;
+  citizenTrackingId: string;
+  date: string;
+  timeSlot: string;
+  location: string;
+  serviceCategories: string[];
+  status: AppointmentStatus;
+  notes: string;
+  agenda: string[];
+  assignedOfficer: string;
+  createdAt: string;
+}
+
+export type CitationStatus = 'Unpaid' | 'Under Appeal' | 'Paid' | 'Dismissed' | 'Reduced';
+
+export interface McpdCitation {
+  id: string;
+  formCode: string;
+  infractionCode: string;
+  infractionTitle: string;
+  tier: string;
+  citizenName: string;
+  citizenTrackingId: string;
+  sectorId: string;
+  sectorMultiplier: number;
+  issuedAt: string;
+  dueDate: string;
+  issuingUnit: string;
+  baseFineTmd: number;
+  ghostTaxTmd: number;
+  spectatorTaxTmd: number;
+  medicBillingTmd: number;
+  latePenaltyTmd: number;
+  totalBilledTmd: number;
+  amountPaidTmd: number;
+  status: CitationStatus;
+  isMunicipalMinor?: boolean;
+  appeal?: {
+    filedAt: string;
+    grounds: string;
+    statement: string;
+    evidenceRef: string;
+    appealBondTmd: number;
+    ruling?: string;
+    adjudicatedBy?: string;
+    adjudicatedAt?: string;
+  };
+}
+
+export interface McpdArchiveDocument {
+  id: string;
+  docId: string;
+  title: string;
+  category: 'Enforcement Codex' | 'Rules of Engagement' | 'Command Hierarchy' | 'Statutory Billing' | 'Master Archive';
+  revision: string;
+  issuingAuthority: string;
+  classification: string;
+  summary: string;
+  sections: {
+    heading: string;
+    body: string;
+  }[];
+  referenceTable?: {
+    headers: string[];
+    rows: string[][];
+  };
+}
+
+export type PrintableDocumentPayload =
+  | { kind: 'citizen-id'; user: CitizenUser }
+  | { kind: 'record-certificate'; request: DocumentRequest }
+  | { kind: 'appointment-slip'; appointment: McpdAppointment }
+  | { kind: 'citation-receipt'; citation: McpdCitation }
+  | { kind: 'archive-excerpt'; archive: McpdArchiveDocument };

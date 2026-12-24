@@ -3,10 +3,14 @@ import {
   CitySector,
   DocumentRequest,
   EmergencyGuide,
+  McpdAppointment,
+  McpdArchiveDocument,
+  McpdCitation,
   MunicipalServiceFacility,
   NewsArticle,
   RecordCatalogItem,
   ReportedIssue,
+  StoredCitizenAccount,
 } from '../types/civic';
 
 export const TBMG_NATIONAL_FLAG_IMAGE = '/assets/aistudio/image_907e9258.png';
@@ -23,7 +27,42 @@ export const DEMO_CITIZEN_ACCOUNT = {
   citizenTrackingId: 'CIT-902-4418',
   sectorId: 'sector-02',
   tier: 'Paid Normality' as const,
+  role: 'Citizen' as const,
 };
+
+export const INITIAL_CITIZEN_ACCOUNTS: StoredCitizenAccount[] = [
+  {
+    ...DEMO_CITIZEN_ACCOUNT,
+    password: 'TbmgGov#2026!',
+    createdAt: '2025-11-01',
+  },
+  {
+    id: 'off-01-7csi',
+    fullName: 'Sgt. D. Morales',
+    email: 'morales.precinct01@tbmg.gov',
+    password: 'TbmgOfficial#2026!',
+    phone: '555-010-0911',
+    citizenTrackingId: 'OFF-01-7CSI',
+    sectorId: 'sector-01',
+    tier: 'Paid Normality',
+    role: 'MCPD Official',
+    badgeNumber: 'MCPD-187-7CSI',
+    createdAt: '2025-01-14',
+  },
+  {
+    id: 'clk-01-4420',
+    fullName: 'Clerk M. Alverez',
+    email: 'alverez.records@tbmg.gov',
+    password: 'TbmgClerk#2026!',
+    phone: '555-010-4400',
+    citizenTrackingId: 'CLK-01-4420',
+    sectorId: 'sector-01',
+    tier: 'Paid Normality',
+    role: 'Records Clerk',
+    badgeNumber: 'TBMG-REC-4420',
+    createdAt: '2025-03-08',
+  },
+];
 
 export const CITY_SECTORS: CitySector[] = [
   {
@@ -898,4 +937,276 @@ export const SAMPLE_INFRACTION_CODES = [
   { code: '88-W-TH-115', title: '5-Second Halt / 15-Second Pullover Expiration', tier: 'Tier IV-T', baseFine: 95000 },
   { code: '902-DC-DFY-ER-884', title: 'Non-State Wireless Router / Network Bypass', tier: 'Tier IV-L', baseFine: 246000 },
   { code: '87-HCP-001', title: 'Unauthorized Habitation / Protocol 87 Seizure', tier: 'Tier V-P', baseFine: 310000 },
+];
+
+export const APPOINTMENT_SERVICE_CATALOG = [
+  {
+    id: 'recruitment',
+    name: 'Police Force Recruitment',
+    description: 'Matters related to MCPD & RMCPD recruitment procedures, staffing, academy onboarding, and departmental personnel planning.',
+  },
+  {
+    id: 'messages-board',
+    name: 'Public Messages Board',
+    description: 'Consultation regarding public information dissemination, community notice boards, and TBMG communications platforms.',
+  },
+  {
+    id: 'trustable-water',
+    name: 'Trustable Water Initiative',
+    description: 'Programs and strategic initiatives focused on community water safety, filtration infrastructure, and verified water supplies.',
+  },
+  {
+    id: 'citation-review',
+    name: 'Citation & Adjudication Hearing',
+    description: 'In-person administrative review of Form 187-7CSI assessments, appeal bonds, and Sector Multiplier verifications.',
+  },
+  {
+    id: 'security-clearance',
+    name: 'Citizen Residency & Security Clearance',
+    description: 'Verification of Paid Normality registry accounts, Border Checkpoint Alpha/Beta transit passes, and certified records pickup.',
+  },
+];
+
+export const INITIAL_MCPD_APPOINTMENTS: McpdAppointment[] = [
+  {
+    id: 'APT-2026-1041',
+    organization: 'TBMG National Government',
+    applicantName: 'Michael Sweet',
+    email: 'michaelsweet612@gmail.com',
+    phone: '647-244-0319',
+    citizenTrackingId: 'CIT-902-4418',
+    date: '2026-12-28',
+    timeSlot: '4:00 PM TST',
+    location: 'Precinct 01 Civic Core · Consultation Suite 2B',
+    serviceCategories: [
+      'Police Force Recruitment',
+      'Public Messages Board',
+      'Trustable Water Initiative',
+    ],
+    status: 'Confirmed',
+    notes: 'Canonical follow-up consultation reviewing recruitment staffing, Public Messages Board rollout, and Sector 02/09 Trustable Water filtration milestones.',
+    agenda: [
+      'Verification: Confirm all contact details and primary interest areas with Michael Sweet.',
+      'Service Consultation: Review operational requirements and project scope for Police Force Recruitment, Public Messages Board, and the Trustable Water Initiative.',
+      'Follow-up Protocol: Establish next steps, project milestones, and key point-of-contact assignments.',
+    ],
+    assignedOfficer: 'Capt. R. Vance (Precinct 01 Civic Liaison)',
+    createdAt: 'Dec 22, 2026 · 14:10 TST',
+  },
+  {
+    id: 'APT-2026-1038',
+    organization: 'TBMG National Government',
+    applicantName: 'Nadia Okafor',
+    email: 'n.okafor@tbmg.gov',
+    phone: '555-014-8820',
+    citizenTrackingId: 'CIT-902-3892',
+    date: '2026-12-29',
+    timeSlot: '10:30 AM TST',
+    location: 'Precinct 01 Civic Core · Records Desk 4',
+    serviceCategories: ['Trustable Water Initiative', 'Citizen Residency & Security Clearance'],
+    status: 'Pending Review',
+    notes: 'Requesting commercial water filtration certification for Sector 03 High Plaza community kitchen.',
+    agenda: [
+      'Verify Sector 03 water line compliance telemetry.',
+      'Issue certified residency & facility inspection pass.',
+    ],
+    assignedOfficer: 'Clerk M. Alverez (Civic Intake)',
+    createdAt: 'Dec 23, 2026 · 09:45 TST',
+  },
+];
+
+export const INITIAL_MCPD_CITATIONS: McpdCitation[] = [
+  {
+    id: '187-7CSI-902-8874',
+    formCode: 'Form 187-7CSI',
+    infractionCode: '88-W-TH-115 / 902-DC',
+    infractionTitle: 'Combined Lot 44-B Telemetry & Tactical Assessment (Canonical Ledger Reference)',
+    tier: 'Tier IV-L',
+    citizenName: 'Registered Entity #902-8874',
+    citizenTrackingId: 'CIT-902-8874',
+    sectorId: 'sector-04',
+    sectorMultiplier: 1.35,
+    issuedAt: 'Dec 19, 2026 · 13:36 TST',
+    dueDate: 'Jan 02, 2027',
+    issuingUnit: 'MCPD Precinct 01 · Unit 187-7CSI',
+    baseFineTmd: 571000,
+    ghostTaxTmd: 14250,
+    spectatorTaxTmd: 600,
+    medicBillingTmd: 42.5,
+    latePenaltyTmd: 0,
+    totalBilledTmd: 785742.5,
+    amountPaidTmd: 0,
+    status: 'Under Appeal',
+    isMunicipalMinor: false,
+    appeal: {
+      filedAt: 'Dec 21, 2026 · 11:20 TST',
+      grounds: 'Sector Multiplier & Telemetry Calibration Dispute',
+      statement:
+        'S-Wave motion telemetry at Lot 44-B North Entrance recorded atmospheric interference from storm surge drainage pumps during paper credential presentation.',
+      evidenceRef: 'TBMG-CAM-04B-881',
+      appealBondTmd: 157148.5,
+    },
+  },
+  {
+    id: '187-7CSI-902-9102',
+    formCode: 'Form 187-7CSI',
+    infractionCode: 'LIT-902-CA',
+    infractionTitle: 'Discarding Certified Citation Slip on Public Concourse',
+    tier: 'Tier II-A',
+    citizenName: 'Michael Sweet',
+    citizenTrackingId: 'CIT-902-4418',
+    sectorId: 'sector-02',
+    sectorMultiplier: 1.05,
+    issuedAt: 'Dec 22, 2026 · 16:05 TST',
+    dueDate: 'Jan 05, 2027',
+    issuingUnit: 'RMCPD Municipal Unit 811-B',
+    baseFineTmd: 2986,
+    ghostTaxTmd: 0,
+    spectatorTaxTmd: 0,
+    medicBillingTmd: 0,
+    latePenaltyTmd: 0,
+    totalBilledTmd: 3135.3,
+    amountPaidTmd: 0,
+    status: 'Unpaid',
+    isMunicipalMinor: true,
+  },
+  {
+    id: '187-7CSI-902-9044',
+    formCode: 'Form 187-7CSI',
+    infractionCode: 'SWR-HWY-07',
+    infractionTitle: 'Unpermitted Straight Highway Commercial Lane Entry',
+    tier: 'Tier II-T',
+    citizenName: 'D. Kowalski Logistics',
+    citizenTrackingId: 'CIT-902-5510',
+    sectorId: 'sector-05',
+    sectorMultiplier: 1.15,
+    issuedAt: 'Dec 18, 2026 · 08:12 TST',
+    dueDate: 'Jan 01, 2027',
+    issuingUnit: 'MATD / MCPD Dual Highway Patrol',
+    baseFineTmd: 22500,
+    ghostTaxTmd: 0,
+    spectatorTaxTmd: 150,
+    medicBillingTmd: 0,
+    latePenaltyTmd: 0,
+    totalBilledTmd: 26025,
+    amountPaidTmd: 26025,
+    status: 'Paid',
+    isMunicipalMinor: false,
+  },
+];
+
+export const MCPD_CANONICAL_ARCHIVES: McpdArchiveDocument[] = [
+  {
+    id: 'arch-codex-2026d',
+    docId: 'CODEX-902-2026-D',
+    title: 'MCPD Master Enforcement Codex, Adjudication Manual & Billing Framework',
+    category: 'Enforcement Codex',
+    revision: 'Rev. 2026-D (Effective Dec 19, 2026 TST)',
+    issuingAuthority: 'Territorial Bureau of Martial Governance (TBMG) // MCPD Precinct 01',
+    classification: 'OFFICIAL PUBLIC ARCHIVE EDITION',
+    summary:
+      'Establishes baseline enforcement tiers, Paid Normality registry protections, 14-sector economic multipliers, and statutory billing formulas across TBMG Country.',
+    sections: [
+      {
+        heading: '1.1 Statutory Authority & Public Mandate',
+        body: 'Issued under TBMG Law Book D97.4, Martial Code 44-A, Operational Protocol 88-W, House Conviction Protocol 87, Executive Directive 104-ENG, and the Non-Inflation Economic Protection Act (NIPA-D97). Public Mandate: "To Contain, Prosecute, and Resist."',
+      },
+      {
+        heading: '1.2 Socioeconomic Residency Tiers',
+        body: 'Registered citizens maintaining active Paid Normality registry status receive priority digital access to administrative review, certified records, and RMCPD 811 municipal mediation services across Sectors 01–14.',
+      },
+      {
+        heading: '6.1 Master Citation Billing Formula',
+        body: 'Total_Billed_TMD = (Base_Fine_TMD × Sector_Multiplier) + Ghost_Tax ($14,250) + Spectator_Tax ($150/bystander) + Medic_Billing ($42.50/round) + Late_Penalty (15%) + Statutory Appeal Bond (20% or $5,000 minimum on Codex Tier III+ cases; $25 administrative bond on minor RMCPD 811 citations).',
+      },
+    ],
+    referenceTable: {
+      headers: ['Statutory Parameter', 'Codex Reference', 'Standard Assessment'],
+      rows: [
+        ['Sector Multipliers', 'Section 1.3 (Sectors 01–14)', '1.00x (Civic Core) up to 1.60x (Checkpoint Beta)'],
+        ['Late Delinquency Surcharge', 'Section 6.1 (Overdue >14d)', '+15% of Sector-Adjusted Base Fine'],
+        ['Formal Appeal Filing Bond', 'Section 6.4 (Adjudication)', '20% ($5,000 min) or $25 Minor Municipal Bond'],
+        ['Citation Paper Retention', 'Code LIT-902-CA', '$2,986 TMD penalty for discarding Form 187-7CSI'],
+      ],
+    },
+  },
+  {
+    id: 'arch-roe-88w',
+    docId: 'PROTOCOL-88-W-ROE',
+    title: 'Main City Police Department (MCPD) Rules of Engagement & Jurisdictional Split',
+    category: 'Rules of Engagement',
+    revision: 'Directive 2026.4 — Dual-Line 911 / 811 Charter',
+    issuingAuthority: 'MCPD Precinct 01 Command & RMCPD Municipal Reform Board',
+    classification: 'PUBLIC SAFETY MANDATE',
+    summary:
+      'Defines the operational separation between 911 Legacy MCPD emergency tactical response and 811 Reform Main City Police Department (RMCPD) community policing, alongside Protocol 88-W safety thresholds.',
+    sections: [
+      {
+        heading: 'Jurisdictional Split: 911 (MCPD) vs. 811 (RMCPD)',
+        body: 'Legacy MCPD Precinct 01 handles life-safety emergencies, armed threats (10-31), major highway collisions (10-50), and critical infrastructure protection via 911. RMCPD handles neighborhood disputes, noise complaints, community patrols, and non-emergency reporting via 811 with a verified 99.4% logged response rate.',
+      },
+      {
+        heading: 'Protocol 88-W Citizen Interaction Guidelines',
+        body: 'During traffic stops or checkpoint verifications, keep hands clearly visible, announce document locations before reaching, and present physical or printed TBMG Citizen ID cards smoothly (<12 cm/s) when prompted by patrol officers.',
+      },
+      {
+        heading: 'Unbreakable Border Treaty (MCSD Buffer)',
+        body: 'MCPD and RMCPD jurisdiction terminates strictly at Border Checkpoint Beta (Sector 14). All southern rural buffer territory falls under the sovereign authority of the Main Country Sheriff’s Department (MCSD).',
+      },
+    ],
+  },
+  {
+    id: 'arch-hierarchy',
+    docId: 'TBMG-HIERARCHY-D97',
+    title: 'TBMG Country Inter-Agency Command Hierarchy & Sector Governance Matrix',
+    category: 'Command Hierarchy',
+    revision: 'Rev. 2026-D · Section 1.2',
+    issuingAuthority: 'TBMG Executive Secretariat',
+    classification: 'STATUTORY REFERENCE',
+    summary:
+      'Official precedence registry detailing the constitutional roles of ECPU, EIA, MATD, GTI/SEB, MCPD, RMCPD, MCES, TBMG Company, and MCSD.',
+    sections: [
+      {
+        heading: 'Asymmetric Command Precedence',
+        body: 'All municipal agencies operating inside TBMG Country observe strict inter-agency statutory precedence from Tier 0 (ECPU Supreme) through Tier 4 (MCES Trauma & Rescue) plus the external sovereign border treaty with MCSD.',
+      },
+    ],
+    referenceTable: {
+      headers: ['Agency', 'Tier', 'Statutory Role & Jurisdiction'],
+      rows: [
+        ['ECPU (Elite Combine Protection Units)', 'Tier 0 (Supreme)', 'Supreme national security oversight; absolute priority at Ravenholm & Federal Annex'],
+        ['EIA (Elite Intelligence Agency)', 'Tier 1 (Classified)', 'National strategic intelligence & Sub-Grid 09 oversight'],
+        ['MATD (Main Area Trooper Dept.)', 'Tier 2 (State)', 'Highway enforcement (Sectors 05–06) and municipal compliance auditing'],
+        ['GTI / SEB', 'Tier 2.5 (Special)', 'Sector 11 anomaly containment & structural stability directives'],
+        ['MCPD / RMCPD (Precinct 01)', 'Tier 3 (Metropolitan)', '911 Emergency (MCPD) & 811 Municipal Policing (RMCPD) across Sectors 01–14'],
+        ['MCES (Main City Emergency Services)', 'Tier 4 (Trauma)', 'Contracted 24/7 emergency medical & trauma response'],
+        ['MCSD (Main Country Sheriff’s Dept.)', 'External Sovereign', 'Rural southern buffer jurisdiction beyond Border Checkpoint Beta'],
+      ],
+    },
+  },
+  {
+    id: 'arch-master-compendium',
+    docId: 'TBMG-ARCHIVE-MASTER-01',
+    title: 'TBMG Centralized Government & MCPD Master Archive Compendium',
+    category: 'Master Archive',
+    revision: 'Edition 2026-Q4 · Public Citizen Edition',
+    issuingAuthority: 'Office of Public Records & TBMG 6 Civic Communications',
+    classification: 'OPEN CITIZEN ARCHIVE',
+    summary:
+      'Unified public compendium documenting TBMG Country civic initiatives, including the Trustable Water Initiative, daily 1:36 PM TBMG 6 civic broadcasts, and Precinct 01 appointment protocols.',
+    sections: [
+      {
+        heading: 'Trustable Water Initiative (Sectors 01–14)',
+        body: 'Launched to modernize micro-filtration basins across Main City 1 and Sector 09, providing real-time potable water quality lab telemetry and certified public water reports in the Records Portal.',
+      },
+      {
+        heading: 'TBMG 6 Broadcast & Public Messages Board',
+        body: 'Broadcast daily at 1:36 PM TST from Ravenholm Broadcast Tower (Sector 08) on 88.4 FM and digitally through the TBMG Official Website to publish severe weather watches, road closures, and community consultations.',
+      },
+      {
+        heading: 'Precinct 01 Citizen Appointments',
+        body: 'Citizens may schedule formal consultations with TBMG National Government representatives for Police Force Recruitment, Public Messages Board coordination, and Trustable Water Initiative briefings.',
+      },
+    ],
+  },
 ];

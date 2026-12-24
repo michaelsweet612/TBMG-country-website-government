@@ -10,15 +10,20 @@ import { HeaderShell } from './components/HeaderShell';
 import { InteractiveCityMap } from './components/InteractiveCityMap';
 import { LiveChatPortal } from './components/LiveChatPortal';
 import { MainDashboard } from './components/MainDashboard';
+import { McpdServicesPortal } from './components/McpdServicesPortal';
 import { MfaLoginModal } from './components/MfaLoginModal';
+import { PrintableDocumentModal } from './components/PrintableDocumentModal';
 import { PublicRecordsPortal } from './components/PublicRecordsPortal';
 import { TbmgNewsPortal } from './components/TbmgNewsPortal';
 import { WeatherAlertsModal } from './components/WeatherAlertsModal';
 import {
   CITY_SECTORS,
   EMERGENCY_GUIDES,
+  INITIAL_CITIZEN_ACCOUNTS,
   INITIAL_CIVIC_ALERTS,
   INITIAL_DOCUMENT_REQUESTS,
+  INITIAL_MCPD_APPOINTMENTS,
+  INITIAL_MCPD_CITATIONS,
   INITIAL_REPORTED_ISSUES,
   TBMG6_NEWS_ARTICLES,
   TBMG_NATIONAL_FLAG_IMAGE,
@@ -26,15 +31,21 @@ import {
 import {
   ActiveCivicAlert,
   AppSection,
+  AppointmentStatus,
   ChatMessage,
   CitizenUser,
   DocumentRequest,
   IssuePriority,
   IssueStatus,
+  McpdAppointment,
+  McpdCitation,
   NewsArticle,
+  PrintableDocumentPayload,
   RecordCatalogItem,
   RecordDeliveryMethod,
   ReportedIssue,
+  StoredCitizenAccount,
+  UserRole,
   WeatherPushPreferences,
 } from './types/civic';
 import {
@@ -45,6 +56,9 @@ import {
 
 const STORAGE_KEYS = {
   user: 'maincity_user_v1',
+  accounts: 'tbmg_accounts_v1',
+  appointments: 'tbmg_appointments_v1',
+  citations: 'tbmg_citations_v1',
   issues: 'maincity_issues_v1',
   alerts: 'maincity_alerts_v1',
   records: 'maincity_records_v1',
@@ -83,8 +97,19 @@ export default function App() {
     return false;
   });
 
-  const [user, setUser] = useState<CitizenUser | null>(() =>
-    readStorage<CitizenUser | null>(STORAGE_KEYS.user, null)
+  const [accounts, setAccounts] = useState<StoredCitizenAccount[]>(() =>
+    readStorage<StoredCitizenAccount[]>(STORAGE_KEYS.accounts, INITIAL_CITIZEN_ACCOUNTS)
+  );
+  const [user, setUser] = useState<CitizenUser | null>(() => {
+    const stored = readStorage<CitizenUser | null>(STORAGE_KEYS.user, null);
+    if (!stored) return null;
+    return { ...stored, role: stored.role || 'Citizen' };
+  });
+  const [appointments, setAppointments] = useState<McpdAppointment[]>(() =>
+    readStorage<McpdAppointment[]>(STORAGE_KEYS.appointments, INITIAL_MCPD_APPOINTMENTS)
+  );
+  const [citations, setCitations] = useState<McpdCitation[]>(() =>
+    readStorage<McpdCitation[]>(STORAGE_KEYS.citations, INITIAL_MCPD_CITATIONS)
   );
   const [issues, setIssues] = useState<ReportedIssue[]>(() =>
     readStorage<ReportedIssue[]>(STORAGE_KEYS.issues, INITIAL_REPORTED_ISSUES)
@@ -120,6 +145,7 @@ export default function App() {
 
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [weatherModalOpen, setWeatherModalOpen] = useState(false);
+  const [printableDoc, setPrintableDoc] = useState<PrintableDocumentPayload | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [pushToast, setPushToast] = useState<{ title: string; body: string } | null>(null);
   const [chatPreselectedSector, setChatPreselectedSector] = useState<string | undefined>(undefined);
@@ -136,6 +162,24 @@ export default function App() {
   }, [isDark]);
 
   // Persist operational data to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.accounts, JSON.stringify(accounts));
+    } catch {}
+  }, [accounts]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.appointments, JSON.stringify(appointments));
+    } catch {}
+  }, [appointments]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.citations, JSON.stringify(citations));
+    } catch {}
+  }, [citations]);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user));
@@ -531,6 +575,171 @@ export default function App() {
     }
   };
 
+  const handleSwitchRole = (newRole: UserRole) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        role: newRole,
+        badgeNumber:
+          newRole === 'MCPD Official'
+            ? prev.badgeNumber || 'MCPD-187-7CSI'
+            : newRole === 'Records Clerk'
+            ? prev.badgeNumber || 'TBMG-REC-4420'
+            : undefined,
+      };
+    });
+  };
+
+  const handleRegisterAccount = (newAccount: StoredCitizenAccount) => {
+    setAccounts((prev) => [newAccount, ...prev]);
+  };
+
+  const handleApproveRecordRequest = (requestId: string) => {
+    setRecordRequests((prev) =>
+      prev.map((req) =>
+        req.id === requestId
+          ? { ...req, status: 'Ready for Download', estimatedReady: 'Certified & Available Now' }
+          : req
+      )
+    );
+  };
+
+  const handleCreateAppointment = (payload: {
+    applicantName: string;
+    email: string;
+    phone: string;
+    citizenTrackingId: string;
+    date: string;
+    timeSlot: string;
+    serviceCategories: string[];
+    notes: string;
+  }): McpdAppointment => {
+    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const created: McpdAppointment = {
+      id: `APT-2026-${1042 + appointments.length}`,
+      organization: 'TBMG National Government',
+      applicantName: payload.applicantName,
+      email: payload.email,
+      phone: payload.phone,
+      citizenTrackingId: payload.citizenTrackingId,
+      date: payload.date,
+      timeSlot: payload.timeSlot,
+      location: 'Precinct 01 Civic Core · Consultation Suite 2B',
+      serviceCategories: payload.serviceCategories,
+      status: 'Confirmed',
+      notes: payload.notes,
+      agenda: [
+        `Verification: Confirm identity & contact details for ${payload.applicantName}.`,
+        `Service Consultation: Review scope for ${payload.serviceCategories.join(', ')}.`,
+        'Follow-up Protocol: Assign TBMG Country point-of-contact and official tracking milestones.',
+      ],
+      assignedOfficer: 'Capt. R. Vance (Precinct 01 Civic Liaison)',
+      createdAt: `Today · ${nowTime} TST`,
+    };
+    setAppointments((prev) => [created, ...prev]);
+    return created;
+  };
+
+  const handleUpdateAppointmentStatus = (appointmentId: string, status: AppointmentStatus) => {
+    setAppointments((prev) =>
+      prev.map((a) => (a.id === appointmentId ? { ...a, status } : a))
+    );
+  };
+
+  const handlePayCitation = (citationId: string) => {
+    setCitations((prev) =>
+      prev.map((cit) =>
+        cit.id === citationId
+          ? { ...cit, amountPaidTmd: cit.totalBilledTmd, status: 'Paid' }
+          : cit
+      )
+    );
+  };
+
+  const handleSubmitCitationAppeal = (
+    citationId: string,
+    payload: { grounds: string; statement: string; evidenceRef: string; appealBondTmd: number }
+  ) => {
+    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setCitations((prev) =>
+      prev.map((cit) =>
+        cit.id === citationId
+          ? {
+              ...cit,
+              status: 'Under Appeal',
+              appeal: {
+                filedAt: `Today · ${nowTime} TST`,
+                grounds: payload.grounds,
+                statement: payload.statement,
+                evidenceRef: payload.evidenceRef,
+                appealBondTmd: payload.appealBondTmd,
+              },
+            }
+          : cit
+      )
+    );
+  };
+
+  const handleAdjudicateCitation = (
+    citationId: string,
+    decision: 'Dismissed' | 'Reduced' | 'Uphold'
+  ) => {
+    const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const officerLabel = user
+      ? `${user.fullName} (${user.badgeNumber || user.role})`
+      : 'MCPD Adjudication Officer';
+    setCitations((prev) =>
+      prev.map((cit) => {
+        if (cit.id !== citationId) return cit;
+        if (decision === 'Dismissed') {
+          return {
+            ...cit,
+            totalBilledTmd: 0,
+            amountPaidTmd: 0,
+            status: 'Dismissed',
+            appeal: cit.appeal
+              ? {
+                  ...cit.appeal,
+                  ruling: 'Appeal Granted — Assessment Dismissed in Full ($0.00 TMD)',
+                  adjudicatedBy: officerLabel,
+                  adjudicatedAt: `Today · ${nowTime} TST`,
+                }
+              : undefined,
+          };
+        }
+        if (decision === 'Reduced') {
+          const reducedTotal = Number((cit.totalBilledTmd * 0.5).toFixed(2));
+          return {
+            ...cit,
+            totalBilledTmd: reducedTotal,
+            status: 'Reduced',
+            appeal: cit.appeal
+              ? {
+                  ...cit.appeal,
+                  ruling: `Assessment Reduced 50% to $${reducedTotal.toLocaleString()} TMD`,
+                  adjudicatedBy: officerLabel,
+                  adjudicatedAt: `Today · ${nowTime} TST`,
+                }
+              : undefined,
+          };
+        }
+        return {
+          ...cit,
+          status: 'Unpaid',
+          appeal: cit.appeal
+            ? {
+                ...cit.appeal,
+                ruling: 'Original Codex Rev. 2026-D Assessment Upheld',
+                adjudicatedBy: officerLabel,
+                adjudicatedAt: `Today · ${nowTime} TST`,
+              }
+            : undefined,
+        };
+      })
+    );
+  };
+
   const primarySevereAlert = alerts.find((a) => a.severity === 'Severe') || null;
 
   return (
@@ -544,6 +753,14 @@ export default function App() {
         user={user}
         onOpenLogin={() => setLoginModalOpen(true)}
         onSignOut={() => setUser(null)}
+        onSwitchRole={handleSwitchRole}
+        onOpenCitizenIdCard={() => {
+          if (user) {
+            setPrintableDoc({ kind: 'citizen-id', user });
+          } else {
+            setLoginModalOpen(true);
+          }
+        }}
         isDark={isDark}
         onToggleTheme={() => setIsDark((d) => !d)}
         onOpenWeatherAlerts={() => setWeatherModalOpen(true)}
@@ -621,6 +838,21 @@ export default function App() {
           />
         )}
 
+        {activeSection === 'mcpd' && (
+          <McpdServicesPortal
+            user={user}
+            appointments={appointments}
+            citations={citations}
+            onCreateAppointment={handleCreateAppointment}
+            onUpdateAppointmentStatus={handleUpdateAppointmentStatus}
+            onPayCitation={handlePayCitation}
+            onSubmitCitationAppeal={handleSubmitCitationAppeal}
+            onAdjudicateCitation={handleAdjudicateCitation}
+            onOpenPrintable={setPrintableDoc}
+            onOpenLogin={() => setLoginModalOpen(true)}
+          />
+        )}
+
         {activeSection === 'map' && (
           <div className="space-y-6">
             <div className="border-b border-slate-200 pb-4 dark:border-slate-800">
@@ -649,6 +881,8 @@ export default function App() {
             requests={recordRequests}
             onOpenLogin={() => setLoginModalOpen(true)}
             onCreateRequest={handleCreateRecordRequest}
+            onApproveRequest={handleApproveRecordRequest}
+            onOpenPrintable={setPrintableDoc}
           />
         )}
 
@@ -775,6 +1009,8 @@ export default function App() {
       <MfaLoginModal
         isOpen={loginModalOpen}
         onClose={() => setLoginModalOpen(false)}
+        accounts={accounts}
+        onRegisterAccount={handleRegisterAccount}
         onAuthenticated={(authenticatedUser) => setUser(authenticatedUser)}
       />
 
@@ -786,6 +1022,11 @@ export default function App() {
         onRequestBrowserPermission={handleRequestWeatherPermission}
         onDispatchTestAlert={handleDispatchTestWeatherAlert}
         activeAlerts={alerts}
+      />
+
+      <PrintableDocumentModal
+        payload={printableDoc}
+        onClose={() => setPrintableDoc(null)}
       />
     </div>
   );
