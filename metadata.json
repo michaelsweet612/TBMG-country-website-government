@@ -1,0 +1,6 @@
+{
+  "name": "Main City Citizen Services & MCPD Portal",
+  "description": "Official Main City municipal government citizen services portal integrating the Main City Police Department (MCPD) emergency reporting, secure public records requests, real-time municipal services and issues map, automated live chat support, TBMG 6 News, severe weather push alerts, and offline emergency guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

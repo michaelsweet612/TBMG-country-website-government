@@ -1,0 +1,280 @@
+﻿MCPD Centralized Site Content & Master Archive Portal
+Main City Police Department (MCPD) // Territorial Bureau of Martial Governance (TBMG) Metropolitan Division — Precinct 01 Civic Core System Compliance Node: 902-TBMG-HQ | Dark Server Sync: #687-OK | Compiled: December 19, 2026
+Note: This centralized Google Doc compiles the complete multi-page site architecture, interconnected sections, and canonical lore originally planned for the MCPD Google Sites project. All agencies, directives, financial schedules, and incidents represent fictional TBMG worldbuilding.
+---
+Site Map & Master Navigation Index
+| Page # | Site Page Title | Core Focus | Primary Source Reference | | :-: | :--- | :--- | :--- | | 01 | Home & Portal Overview | Public vs. Internal Mandate, Paid Normality, Normalization Curve | Master Enforcement Codex (Rev. 2026-D) | | 02 | Command Hierarchy & Agencies | TBMG, MCPD, RMCPD, EIA, ECPU, MCSD, MATD, MCES, GTI/SEB | Dark Server #687 Script & Master Codex | | 03 | Jurisdictional Split: MCPD vs. RMCPD | 911 (Legacy Shock) vs. 811 (Municipal Investigative) | TBMG Executive Directive | | 04 | Rules of Engagement (ROE) & Protocol 88-W | S-Wave / P-Wave Telemetry, Threat Matrix, 15-Second Rule | MCPD ROE & Form 187-7CSI | | 05 | SWAT Tactical Doctrine & Oversight | Post-Civil War Shift, Scenarios A/B/C, Major Incident Case Studies | Internal Memo & GTI Oversight Report | | 06 | Enlistment & Rank Matrix | Form MCPD-902-ENL, Kill Quotas, Bounties, Identity Void Protocol | Form MCPD-902-ENL & Storyboard | | 07 | Citation Book & Billing Framework | Infraction Codes, Sector Multipliers (1–14), Taxes & Respawn Tiers | MCPD Citation Book & Billing Ledger | | 08 | Case Files, Corruption & Investigations | FBI #884/#885, Dark Server #687, Case 187-7CSI-902 (Lot 44-B) | FBI Dossier & Incident Report | | 09 | Citizen Services & Dispatch Systems | Recruitment, Public Notice Board, Water Initiative, Dispatch Terminal | Appointment Overview & HTML Terminals | | 10 | Master Source Directory | Complete catalog of Drive Docs, Sheets, Slides, Forms & Media | Google Drive Archive |
+---
+Page 01 — Home & Portal Overview
+Operational Identity
+* Issuing Authority: Main City Police Department (MCPD) — Metropolitan Division, Precinct 01 Civic Core & Territorial Bureau of Martial Governance (TBMG)
+* Statutory Basis: TBMG Law Book D97.4; Martial Code 44-A; Operational Protocol 88-W; House Conviction Protocol 87; Executive Directive 104-ENG; Protocol 8721-1; Directive 99-BLUE; Non-Inflation Economic Protection Act (NIPA-D97)
+* Public Mandate: "To Contain, Prosecute, and Resist."
+* Internal Operational Doctrine: "Protect and Kill." (Sanitized Public Variant: "Protect and Neutralize.")
+Core Sociopolitical Pillars
+* Paid Normality: Simulated civilian stability guaranteed exclusively to registered citizens maintaining active, solvent balances with the Department of Municipal Monetization.
+* Unpaid Reality: The default state of the populace, where civic presence is treated as unbonded structural trespass and every micro-motion or vocal cadence is subject to real-time citation and kinetic mitigation.
+* The Normalization Curve & Ministry of "That's Just How It Is": Any state-administered violence, property seizure, crossfire incident, or execution repeated more than five (5) times in a single sector is reclassified from an "Emergency Incident" to an "Aesthetic Baseline Component." Field units log anomalies as NORM-01-SGH.
+* The Vigilante Mandate: Independent mercenaries or civilians achieving superior kinetic neutralization against a certified target receive provisional non-arrest status, provided a 40% gross ammunition-salvage remittance is delivered to Precinct 01 within 60 minutes.
+---
+Page 02 — Command Hierarchy & Inter-Agency Matrix
+
+
+Agency / Acronym
+	Full Designation
+	Role & Canonical Mandate
+	TBMG
+	Territorial Bureau of Martial Governance
+	Supreme governing authority, government, and corporate arms supplier (TBMG Company).
+	MCPD
+	Main City Police Department
+	Metropolitan HQ Division // Precinct 01; covers Main City 1 & 2, Grid Sectors 1–14.
+	RMCPD
+	Reform Main City Police Department
+	State-ally municipal and investigative law enforcement ($2B federal grant).
+	EIA
+	Elite Intelligence Agency
+	"Unseen. Unacknowledged. Absolute." Shadow executive surveillance tier; Ultimate Secrecy Protocol bars disclosure.
+	ECPU
+	Elite Combine Protection Units
+	Supreme enforcers; outrank all municipal ranks, including the Chief of Police.
+	MCSD
+	Main Country Sheriff's Department
+	Arrest-oriented, constitutional rural buffer jurisdiction bordering Main City.
+	MATD
+	Main Area Trooper Department
+	Aggressive state oversight authority; previously detained 9,876 non-compliant MCPD officers.
+	MCES
+	Main City Emergency Services
+	Municipal trauma medical teams bound by the Containment Casualty Crossfire Clause.
+	GTI / SEB
+	Global Tactical Intelligence / Supreme Enforcement Bureau
+	Division 01 oversight; monitors tactical deviations and ROE compliance.
+	---
+Page 03 — Jurisdictional Split: Legacy MCPD vs. RMCPD
+Following the TBMG Civil War and President Michael's amnesty deal, law enforcement is strictly divided into two departments based on the emergency number dialed by the citizen:
+
+
+Category
+	Legacy MCPD (Heavy Shock & Chaos)
+	RMCPD (Municipal & Investigative)
+	Emergency Line
+	911
+	811
+	Primary Mandate
+	Heavy threat neutralization, street chaos suppression, RPG gang combat, warzone clearance.
+	Municipal policing, human trafficking investigations, neighborhood disputes, noise complaints.
+	Tactical Approach
+	Immediate escalation, heavy kinetic suppression, no hesitation tolerated.
+	Structured intervention, mandatory body-cam logs, strategic arrests, 100% response rate.
+	Prohibited Actions
+	Forbidden from taking minor municipal calls, paperwork, or civil noise complaints.
+	Forbidden from ignoring 811 calls or engaging in unprovoked collateral slaughter.
+	Oversight
+	Autonomous field discretion; brute force arm of state authority.
+	Mandatory internal archive authority; backed by $2B federal state-ally grant.
+	Operational Rules:
+1. Jurisdictional Non-Interference: MCPD units attempting to seize municipal 811 cases face supply suspensions.
+2. Civilian Autonomy: The caller's chosen line (911 vs. 811) dictates which agency responds; neither may force a transfer.
+3. Joint Operation Protocol: If an RMCPD 811 call escalates into an RPG-level warzone, RMCPD may request MCPD shock units while preserving separate command structures.
+---
+Page 04 — Rules of Engagement (ROE) & Protocol 88-W
+Under Operational Protocol 88-W, threat determination relies exclusively on continuous multi-band wave telemetry:
+* Secondary S-Wave Array: Tracks physical gestures, motion velocities, and mobile unit vectors.
+* Primary P-Wave Array: Detects metallic signatures, weapon profiles, and internal mechanics.
+
+
+Scenario / Trigger
+	Wave Metric / Indicator
+	Threat Status
+	Authorized Action
+	Hands Clear / No Pocket Reach
+	S-Wave Kinematic Clear
+	Non-Hostile
+	Standard Inquiry / Maintain Distance
+	Reaching Into / Toward Pocket
+	S-Wave Motion Alert
+	Hostile Action
+	Lethal Force Automatically Authorized
+	Holding General Object
+	Visual & Density Scan
+	Lethal Weapon Equivalent
+	Lethal Force Authorized
+	Holding Paper (Slow Movement)
+	Visual Paper Verification
+	Conditional Non-Weapon
+	Permitted Document Review
+	Holding Paper (Pulled Up Quickly)
+	High-Velocity Motion Wave
+	Hostile Action
+	Lethal Force Automatically Authorized
+	Gun Detected (Any Type)
+	P-Wave via S-Wave Array
+	Hostile Weapon Threat
+	Lethal Force Automatically Authorized
+	Vehicle Stop (>5s Non-Halt)
+	Chronometer / Path Telemetry
+	Non-Compliant Escalation
+	Lethal Force Automatically Authorized
+	General Hostile Action / Intent
+	Any System Threat Flag
+	Hostile Action
+	Lethal Force Automatically Authorized
+	---
+Page 05 — SWAT Tactical Doctrine & Internal Oversight
+Post-Civil War Restructuring
+Following the "Collapse of Evil," President Michael suspended multiversal conquest directives and ordered the MCPD to form its first structured SWAT Team to bridge the gap between patrol officers and Elite Combine Units.
+Mandatory R.O.E. Briefing Scenarios
+* Scenario A — "Free Fire" (Red Status): Known hostile strongholds (e.g., RPG Gang armory, rebel bunker) with no civilians. Weapons Free; full lethal force on entry.
+* Scenario B — "Mixed Environment" (Blue Status): Public spaces, banks, apartments, or transit with hostages/civilians. Target Identification Required; blind-firing prohibited; zip-tie and evacuate civilians.
+* Scenario C — "Pink Day" / Anomalous (Yellow Status): Saturday "Pink Day" celebrations or reality-bending glitches. Non-Lethal Primary; stun batons, rubber Combine-pellets, suppression fields.
+Documented Oversight Deviations (GTI-SWAT-ROE-992 / TBMG-ROE-DEV-991)
+* The "Hollow Street" Purge: SWAT responded to a pet beetle dispute by purging the entire neighborhood with snipers, eliminating fleeing witnesses.
+* The 8,000-Hour Shoe Store Siege: A footwear argument escalated into a district-level siege; SWAT sided with "The Boot Faction" to farm kill counts, resulting in 89,237 fatalities.
+* Infrastructure Failure: The D-Device Vehicle (Model 87972) remains prone to catastrophic engine combustion from small arms fire (9mm).
+---
+Page 06 — Enlistment, Service Contract & Rank Matrix
+Form MCPD-902-ENL (Rev. 12/2026)
+* Requirements: Full biometric/retinal registration, housing/citizenship tier declaration, prior wanted level, and certification of compliance with the GRA Ban (Dec. 2020) prohibiting Adobe Photoshop and unauthorized pixel-editing software.
+* Automatic Enrollment: Sworn personnel receive Premium Citizen Protections and are bound to the Ultimate Secrecy Protocol regarding EIA affiliation.
+Algorithmic Homicide Bounty & Rank Matrix
+
+
+Rank Tier
+	Confirmed Kill Quota
+	Notes / Protocol Triggers
+	Private
+	0 Kills
+	Baseline entry tier
+	Corporal
+	250,000 Kills
+	Standard field operative tier
+	Sergeant
+	1,000,000 Kills
+	Mid-command; activates Identity Void Protocol (surrender birth name; seize excised citizen's apartment)
+	Staff Surgeon
+	5,000,000 Kills
+	Specialized lethal unit tier
+	Chief of Police
+	200,000,000,000,000,000,000 (200 Sextillion)
+	Supreme municipal authority
+	* Compensation Asymmetry: Standard hourly base wage increases by +$0.02 to +$0.13 TMD/hr, while a confirmed high-yield capital strike awards approximately $2,000,000,000 TMD in paper bounties.
+---
+Page 07 — Citation Book, Fee Schedule & Billing Framework
+Selected Statutory Infraction Codes
+
+
+Code
+	Title
+	Tier
+	Base Fine (TMD)
+	Authority
+	902-DC-DFY-ER-884
+	Non-State Wireless / Emotional Independence
+	Tier IV-L
+	$246,000.00
+	Form 187-7CSI / D97.4
+	88-W-PR-101
+	Pocket Reach Kinematic Violation
+	Tier V-K
+	$185,000.00
+	Protocol 88-W
+	88-W-VP-105
+	Paper Velocity Escalation ("Quick-Snap")
+	Tier IV-K
+	$120,000.00
+	Protocol 88-W
+	88-W-TH-115
+	15-Second Pullover / 5-Second Non-Halt
+	Tier IV-T
+	$95,000.00
+	Directive 88-W
+	87-HCP-001
+	Unauthorized Habitation / Protocol 87 Seizure
+	Tier V-P
+	$310,000.00
+	Protocol 87
+	104-ENG-402
+	Unlicensed Non-English Utterance (ALEI 3+)
+	Tier III-L
+	$48,000.00
+	Directive 104-ENG
+	GRA-2020-PH
+	Prohibited Pixel-Editing Software (Photoshop)
+	Tier V-S
+	$500,000.00
+	GRA Ban (Dec. 2020)
+	99-BLUE-085
+	Failure to Broadcast "BLUE BLUE" (<85 dB)
+	Tier V-I
+	$425,000.00
+	Directive 99-BLUE
+	NORM-01-SGH
+	Audible Sigh / Emotional Independence
+	Tier I-B
+	$15,000.00
+	Mandatory Normalcy Act
+	E-LIT-009
+	Possession of "E" Kingdom Printed Glyphs
+	Tier V-S
+	$350,000.00
+	Martial Code 44-A
+	MCSD-BDR-01
+	Unauthorized Crossing Toward MCSD Border
+	Tier V-J
+	$275,000.00
+	Border Treaty Sec. 5.1
+	Sector Risk Multipliers (Sectors 1–14)
+* Sector 1 (Precinct 01 Civic Core): 1.00x | Sector 2 (Commercial Strip): 1.05x | Sector 3 (Metro Transit Loop): 1.10x
+* Sector 4 (Main City 2 / Lot 44-B & Tunnel 7): 1.35x | Sector 5 (Ravenholm Broadcast Quarter): 1.15x | Sector 6 (Housing Block C): 1.20x
+* Sector 7 (Sector 7 Slums): 1.40x | Sector 8 (Industrial District 4): 1.25x | Sector 9 (Straight Highway Corridor): 1.10x
+* Sector 10 (Shoe Store Siege Memorial Zone): 1.30x | Sector 11 (Sub-Grid 09 Access Ring): 1.45x | Sector 12 (Unfinished Texture Zone): 1.50x
+* Sector 13 (Residential Annex): 1.15x | Sector 14 (Checkpoint Alpha / MCSD Border): 1.60x
+Additional Fees & Respawn Tiers
+* Ghost Tax: $14,250.00 TMD (flat structural debt on condemned Protocol 87 property)
+* Spectator Tax: $150.00 TMD per civilian observing enforcement >30 seconds
+* Medic Bullet Fee: $42.50 TMD per stray round striking MCES personnel or bystanders
+* Late Penalty: 15.0% surcharge on overdue (Base × Multiplier) | Appeal Bond: 20.0% non-refundable (min $5,000.00 TMD)
+* Respawn Subscriptions: Basic ($20.00/mo, 50s queue) | Premium ($250.00/mo, 15s queue) | Free Tier (2,236,000 Earth Years queue)
+---
+Page 08 — Case Files, Corruption & Investigations
+FBI Internal Investigation Dossier (#884-MCPD-CORRUPT & #885-MCPD-GLOBAL-THREAT)
+* Evidence Embezzlement: Over $400,000 USD missing from primary evidence locker (3 lieutenants bought luxury boats).
+* Phantom Overtime Scheme: 80,000 unworked overtime hours billed to taxpayers.
+* Evidence Tampering: 400+ active criminal cases compromised for direct cash bribes.
+* Recommended Action: Operation "Shattered Shield" — 300 federal agents executing warrants on 85 MCPD officers including Chief Thomas Vance.
+Dark Server #687 (Whistleblower: Former Sgt. "Corridor-7", Badge #4409)
+* Physical Record Erasure: Three 24-hour industrial incinerators behind Precinct 01 replaced filing cabinets; field reports reduced to single-sentence sticky notes fed to furnace chutes.
+* Lobby Security Breakdown: Cardboard box of unassigned officer badges placed in the main lobby, allowing a bank robber to dress as an officer and investigate his own robbery.
+Incident Report Case 187-7CSI-902-8874 (Lot 44-B, Sector 4)
+* Officers: Sgt. K. Vance (#4412) & Cpl. J. Miller (#8819) in Unit 187-7CSI.
+* Event: Target running unauthorized Wi-Fi beacon "FreeCitizenNet" sighed and requested legal representation. After 15 seconds expired, lethal override triggered. Property seized under House Conviction Protocol 87 ($14,250 TMD Ghost Tax inherited by next resident).
+---
+Page 09 — Citizen Services & Dispatch Systems
+Planned Portal Service Modules
+* Police Force Recruitment: Personnel intake, staffing, and Form MCPD-902-ENL filing.
+* Public Messages Board: Official notices, community advisories, and emergency alerts.
+* Trustable Water Initiative: Community water safety and municipal infrastructure programs.
+* MCPD Dispatch Terminal (Interactive Web Modules):
+   * MCPD COMMAND OS v10.2 (MCPD_TERMINAL_OFFLINE.html) — CRT/scanline simulation tracking locations, subjects, and chaotic field actions.
+   * MCPD Dispatch Terminal (MCPD_DISPATCH_TERMINAL.html & mcpd_live.html) — Manual callouts (10-31 Robbery, 10-43 Suspicious Activity, 10-50 Traffic Stop), 10-Code Guide, officer panic controls, and live department stats.
+---
+Page 10 — Master Source Directory (Google Drive Archive)
+* MCPD Master Enforcement Codex, Adjudication Manual & Billing Framework (Rev. 2026-D) — Google Doc
+* MCPD Citation Book & Billing Ledger — Google Sheet
+* MCPD Enforcement Codex & Citation Ledger — Vids Storyboard — Google Slides
+* Dark Server #687: Inside the MCPD–TBMG Corruption Machine — Investigative Interview Script — Google Doc
+* Dark Server #687: Inside the MCPD–TBMG Corruption Machine — Vids Storyboard (10 Slides) — Google Slides
+* MAIN CITY POLICE DEPARTMENT (MCPD) ROE — Google Doc
+* MCPD Official Enlistment & Service Contract (Form MCPD-902-ENL) — Google Doc
+* MCPD INTERNAL MEMORANDUM & TACTICAL DOCTRINE — Google Doc
+* Internal Oversight: MCPD SWAT Tactical Deviation and ROE Breaches — Google Doc
+* MCPD Official Police Incident Report - Case 187-7CSI-902 — Google Doc
+* TBMG Executive Directive: The Division of Roles Between MCPD and RMCPD — Google Doc
+* FEDERAL BUREAU OF INVESTIGATION INTERNAL INVESTIGATION DOSSIER — Google Doc
+* MCPD Appointment Overview — Google Doc
+* Main City Police Department (MCPD) Incident Report — Google Form
+* MCPD_TERMINAL_OFFLINE.html — HTML Dispatch Terminal
+* MCPD_DISPATCH_TERMINAL.html — HTML Dispatch Terminal
+* mcpd_live.html — HTML Live Terminal
+* MCPD-DISPATCH — Google Drive Folder
